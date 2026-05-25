@@ -3,145 +3,163 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PechoDoku</title>
- :root {
-    --bg-color: #f8fafc;
-    --card-bg: #ffffff;
-    --border-color: #cbd5e1;
-    --header-bg: #1e293b; /* Gris sombre très classe */
-    --header-text: #f8fafc;
-    --accent-color: #6366f1; /* Indigo moderne */
-    --accent-hover: #4f46e5;
-}
+    <title>PechoDoku 😼</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #cbd5e1;
+            --header-bg: #1e293b;
+            --header-text: #f8fafc;
+            --accent-color: #6366f1;
+            --accent-hover: #4f46e5;
+            --error-color: #ef4444;
+        }
 
-body {
-    font-family: 'Inter', 'Segoe UI', sans-serif;
-    background-color: var(--bg-color);
-    color: #334155;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 30px 15px;
-    margin: 0;
-}
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background-color: var(--bg-color);
+            color: #334155;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 15px;
+            margin: 0;
+        }
 
-h1 {
-    font-size: 2.5rem;
-    font-weight: 800;
-    margin-bottom: 10px;
-    color: #0f172a;
-    letter-spacing: -1px;
-}
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #0f172a;
+            letter-spacing: -1px;
+            text-align: center;
+        }
 
-p {
-    font-size: 1rem;
-    color: #64748b;
-    margin-bottom: 30px;
-    text-align: center;
-    max-width: 600px;
-}
+        p {
+            font-size: 1rem;
+            color: #64748b;
+            margin-bottom: 30px;
+            text-align: center;
+            max-width: 650px;
+            line-height: 1.5;
+        }
 
-.grid-container {
-    display: grid;
-    grid-template-columns: 130px repeat(3, 1fr);
-    gap: 4px; /* Gap réduit pour un effet grille soudée */
-    max-width: 700px;
-    width: 100%;
-    background: var(--border-color); /* Le fond devient la bordure */
-    padding: 4px;
-    border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-}
+        .grid-container {
+            display: grid;
+            grid-template-columns: 130px repeat(3, 1fr);
+            gap: 4px;
+            max-width: 700px;
+            width: 100%;
+            background: var(--border-color);
+            padding: 4px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
 
-.cell {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    background-color: var(--card-bg);
-    min-height: 80px;
-    padding: 10px;
-}
+        .cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-color: var(--card-bg);
+            min-height: 80px;
+            padding: 10px;
+        }
 
-/* Style spécifique pour les en-têtes */
-.header-top, .header-left {
-    background-color: var(--header-bg);
-    color: var(--header-text);
-    font-weight: 600;
-    font-size: 0.9rem;
-    line-height: 1.3;
-}
+        .header-top, .header-left {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            font-weight: 600;
+            font-size: 0.9rem;
+            line-height: 1.3;
+        }
 
-/* Arrondir uniquement les coins extérieurs de la grille */
-.header-top:nth-child(2) { border-top-left-radius: 8px; }
-.header-top:last-child { border-top-right-radius: 8px; }
-.cell:nth-last-child(4) { border-bottom-left-radius: 8px; }
-.cell:last-child { border-bottom-right-radius: 8px; }
+        .corner { background: transparent; }
+        .header-top:nth-child(2) { border-top-left-radius: 8px; }
+        .header-top:last-child { border-top-right-radius: 8px; }
+        .cell:nth-last-child(4) { border-bottom-left-radius: 8px; }
+        .cell:last-child { border-bottom-right-radius: 8px; }
 
-input {
-    width: 100%;
-    height: 100%;
-    box-sizing: border-box;
-    border: 2px solid transparent; /* Bordure invisible par défaut */
-    border-radius: 6px;
-    padding: 10px;
-    font-size: 1rem;
-    font-weight: 600;
-    text-align: center;
-    background-color: #f1f5f9;
-    color: #0f172a;
-    transition: all 0.2s;
-}
+        input {
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            padding: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            transition: all 0.3s ease;
+        }
 
-input:focus {
-    border-color: var(--accent-color);
-    background-color: #ffffff;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-}
+        input:focus {
+            border-color: var(--accent-color);
+            background-color: #ffffff;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
 
-input::placeholder { color: #94a3b8; font-weight: 400; }
+        input.erreur {
+            border-color: var(--error-color);
+            background-color: #fef2f2;
+            color: var(--error-color);
+        }
 
-.btn-container {
-    margin-top: 30px;
-    display: flex;
-    gap: 15px;
-}
+        input::placeholder { color: #94a3b8; font-weight: 400; }
 
-button {
-    background-color: var(--accent-color);
-    color: white;
-    border: none;
-    padding: 12px 28px;
-    font-size: 1.05rem;
-    font-weight: 600;
-    border-radius: 8px;
-    cursor: pointer;
-    box-shadow: 0 4px 6px rgba(99, 102, 241, 0.25);
-    transition: all 0.2s;
-}
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
 
-button:hover {
-    background-color: var(--accent-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(99, 102, 241, 0.3);
-}
+        button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(99, 102, 241, 0.25);
+            transition: all 0.2s;
+        }
 
-.btn-reset {
-    background-color: #e2e8f0;
-    color: #475569;
-    box-shadow: none;
-}
+        button:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(99, 102, 241, 0.3);
+        }
 
-.btn-reset:hover {
-    background-color: #cbd5e1;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-}
+        .btn-reset {
+            background-color: #e2e8f0;
+            color: #475569;
+            box-shadow: none;
+        }
+
+        .btn-reset:hover {
+            background-color: #cbd5e1;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+    </style>
 </head>
 <body>
 
-    <h1>PechoDoku</h1>
-    <p>Remplis la grille avec le nom d'une personne pecho par le quelqu'un du groupe qui coche à la fois le critère de la ligne et de la colonne (vous ne pouvez pas mettre deux fois la même personne)</p>
+    <h1>PechoDoku 😼🫨</h1>
+    <p>
+        Remplis la grille avec le nom d'une personne pecho par quelqu'un du groupe qui coche à la fois le critère de la ligne et de la colonne.<br>
+        <strong>(Attention : vous ne pouvez pas mettre deux fois la même personne !)</strong>
+    </p>
 
     <div class="grid-container">
         <div class="cell corner"></div>
@@ -150,23 +168,23 @@ button:hover {
         <div class="cell header-top">Blond / Blonde</div>
 
         <div class="cell header-left">Que Manon a pecho</div>
-        <div class="cell"><input type="text" id="c11" placeholder="Nom..."></div>
-        <div class="cell"><input type="text" id="c12" placeholder="Nom..."></div>
-        <div class="cell"><input type="text" id="c13" placeholder="Nom..."></div>
+        <div class="cell"><input type="text" placeholder="Nom..."></div>
+        <div class="cell"><input type="text" placeholder="Nom..."></div>
+        <div class="cell"><input type="text" placeholder="Nom..."></div>
 
         <div class="cell header-left">De l'essec</div>
-        <div class="cell"><input type="text" id="c21" placeholder="Nom..."></div>
-        <div class="cell"><input type="text" id="c22" placeholder="Nom..."></div>
-        <div class="cell"><input type="text" id="c23" placeholder="Nom..."></div>
+        <div class="cell"><input type="text" placeholder="Nom..."></div>
+        <div class="cell"><input type="text" placeholder="Nom..."></div>
+        <div class="cell"><input type="text" placeholder="Nom..."></div>
 
         <div class="cell header-left">Que Leopold a pecho</div>
-        <div class="cell"><input type="text" id="c31" placeholder="Nom..."></div>
-        <div class="cell"><input type="text" id="c32" placeholder="Nom..."></div>
-        <div class="cell"><input type="text" id="c33" placeholder="Nom..."></div>
+        <div class="cell"><input type="text" placeholder="Nom..."></div>
+        <div class="cell"><input type="text" placeholder="Nom..."></div>
+        <div class="cell"><input type="text" placeholder="Nom..."></div>
     </div>
 
     <div class="btn-container">
-        <button onclick="validerGrille()">Submit</button>
+        <button onclick="validerGrille()">✅ Valider la grille</button>
         <button class="btn-reset" onclick="resetGrille()">Effacer</button>
     </div>
 
@@ -175,19 +193,23 @@ button:hover {
             const inputs = document.querySelectorAll('input');
             const noms = [];
             let aDesDoublons = false;
+            let casesVides = 0;
 
-            // Réinitialise le style des inputs
-            inputs.forEach(input => input.style.borderColor = '#cccccc');
+            // 1. Réinitialiser les erreurs
+            inputs.forEach(input => input.classList.remove('erreur'));
 
+            // 2. Vérification du remplissage et des doublons
             inputs.forEach(input => {
                 const valeur = input.value.trim().toLowerCase();
-                if (valeur !== "") {
+                
+                if (valeur === "") {
+                    casesVides++;
+                } else {
                     if (noms.includes(valeur)) {
                         aDesDoublons = true;
-                        // Surligne en rouge les doublons
                         inputs.forEach(i => {
                             if(i.value.trim().toLowerCase() === valeur) {
-                                i.style.borderColor = '#ff4d4d';
+                                i.classList.add('erreur');
                             }
                         });
                     } else {
@@ -196,19 +218,28 @@ button:hover {
                 }
             });
 
-            if (aDesDoublons) {
-                alert("Attention, tu as mis le même nom plusieurs fois ! ❌");
-            } else {
-                alert("Pas de doublons détectés ! Envoie un screen sur le groupe pour savoir si c'est vrai... 😏");
+            // 3. Blocage si incomplet
+            if (casesVides > 0) {
+                alert(`🚨 Il te manque ${casesVides} case(s) ! Tu dois remplir toute la grille avant de valider.`);
+                return;
             }
+
+            // 4. Blocage si doublon
+            if (aDesDoublons) {
+                alert("🚨 Triche repérée : tu as mis le même nom plusieurs fois ! Corrige les cases en rouge.");
+                return;
+            }
+
+            // 5. Succès : Alerte pour prendre le screen
+            alert("✅ Grille 100% validée (zéro doublon) ! \n\nPrends un screen maintenant et envoie-le sur le groupe pour prouver tes dires. 📸");
         }
 
         function resetGrille() {
-            if(confirm("Tu veux vraiment vider la grille ?")) {
+            if(confirm("Tu veux vraiment vider la grille et recommencer ?")) {
                 const inputs = document.querySelectorAll('input');
                 inputs.forEach(input => {
                     input.value = "";
-                    input.style.borderColor = '#cccccc';
+                    input.classList.remove('erreur');
                 });
             }
         }
