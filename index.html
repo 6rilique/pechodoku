@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PechoDoku 😼</title>
+    <title>PechoDoku</title>
     <style>
         :root {
             --bg-color: #f4f4f9;
@@ -98,8 +98,8 @@
 </head>
 <body>
 
-    <h1>PechoDoku 😼🫨</h1>
-    <p>Remplis la grille sans mettre deux fois le même nom !</p>
+    <h1>PechoDoku</h1>
+    <p>Remplis la grille avec le nom d'une personne pecho par le quelqu'un du groupe qui coche à la fois le critère de la ligne et de la colonne (vous ne pouvez pas mettre deux fois la même personne)</p>
 
     <div class="grid-container">
         <div class="cell corner"></div>
@@ -124,7 +124,7 @@
     </div>
 
     <div class="btn-container">
-        <button onclick="validerGrille()">Vérifier les doublons</button>
+        <button onclick="validerGrille()">Submit</button>
         <button class="btn-reset" onclick="resetGrille()">Effacer</button>
     </div>
 
@@ -157,7 +157,7 @@
             if (aDesDoublons) {
                 alert("Attention, tu as mis le même nom plusieurs fois ! ❌");
             } else {
-                alert("Pas de doublons détectés ! Reste à savoir si c'est vrai... 😏");
+                alert("Pas de doublons détectés ! Envoie un screen sur le groupe pour savoir si c'est vrai... 😏");
             }
         }
 
