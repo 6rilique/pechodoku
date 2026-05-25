@@ -4,97 +4,139 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PechoDoku</title>
-    <style>
-        :root {
-            --bg-color: #f4f4f9;
-            --card-bg: #ffffff;
-            --border-color: #cccccc;
-            --text-color: #333333;
-            --accent-color: #4a90e2;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-            margin: 0;
-        }
-        h1 { margin-bottom: 5px; text-align: center; }
-        p { margin-top: 0; color: #666; text-align: center; }
-        
-        .grid-container {
-            display: grid;
-            grid-template-columns: 120px repeat(3, 1fr);
-            gap: 8px;
-            max-width: 600px;
-            width: 100%;
-            background: var(--card-bg);
-            padding: 15px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-        }
-        .cell {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            font-weight: bold;
-            font-size: 0.9rem;
-            min-height: 70px;
-            padding: 5px;
-        }
-        .header-top {
-            background-color: #f0f0f0;
-            border-radius: 6px;
-        }
-        .header-left {
-            background-color: #f9f9f9;
-            border-radius: 6px;
-            justify-content: flex-start;
-            padding-left: 10px;
-        }
-        .corner { background: transparent; }
-        
-        input {
-            width: 100%;
-            height: 100%;
-            box-sizing: border-box;
-            border: 2px solid var(--border-color);
-            border-radius: 6px;
-            padding: 10px;
-            font-size: 1rem;
-            text-align: center;
-            transition: all 0.2s;
-        }
-        input:focus {
-            border-color: var(--accent-color);
-            outline: none;
-            background-color: #f0f7ff;
-        }
-        
-        .btn-container {
-            margin-top: 20px;
-            display: flex;
-            gap: 10px;
-        }
-        button {
-            background-color: var(--accent-color);
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        button:hover { background-color: #357abd; }
-        .btn-reset { background-color: #e0e0e0; color: #333; }
-        .btn-reset:hover { background-color: #d0d0d0; }
-    </style>
+ :root {
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --border-color: #cbd5e1;
+    --header-bg: #1e293b; /* Gris sombre très classe */
+    --header-text: #f8fafc;
+    --accent-color: #6366f1; /* Indigo moderne */
+    --accent-hover: #4f46e5;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-color: var(--bg-color);
+    color: #334155;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 15px;
+    margin: 0;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #0f172a;
+    letter-spacing: -1px;
+}
+
+p {
+    font-size: 1rem;
+    color: #64748b;
+    margin-bottom: 30px;
+    text-align: center;
+    max-width: 600px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 130px repeat(3, 1fr);
+    gap: 4px; /* Gap réduit pour un effet grille soudée */
+    max-width: 700px;
+    width: 100%;
+    background: var(--border-color); /* Le fond devient la bordure */
+    padding: 4px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: var(--card-bg);
+    min-height: 80px;
+    padding: 10px;
+}
+
+/* Style spécifique pour les en-têtes */
+.header-top, .header-left {
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    font-weight: 600;
+    font-size: 0.9rem;
+    line-height: 1.3;
+}
+
+/* Arrondir uniquement les coins extérieurs de la grille */
+.header-top:nth-child(2) { border-top-left-radius: 8px; }
+.header-top:last-child { border-top-right-radius: 8px; }
+.cell:nth-last-child(4) { border-bottom-left-radius: 8px; }
+.cell:last-child { border-bottom-right-radius: 8px; }
+
+input {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 2px solid transparent; /* Bordure invisible par défaut */
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    transition: all 0.2s;
+}
+
+input:focus {
+    border-color: var(--accent-color);
+    background-color: #ffffff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+input::placeholder { color: #94a3b8; font-weight: 400; }
+
+.btn-container {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(99, 102, 241, 0.25);
+    transition: all 0.2s;
+}
+
+button:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(99, 102, 241, 0.3);
+}
+
+.btn-reset {
+    background-color: #e2e8f0;
+    color: #475569;
+    box-shadow: none;
+}
+
+.btn-reset:hover {
+    background-color: #cbd5e1;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
 </head>
 <body>
 
